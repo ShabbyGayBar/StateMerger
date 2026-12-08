@@ -15,6 +15,9 @@ jobs:
   checks:
     name: Tests, lint, and build
     runs-on: ubuntu-latest
+    env:
+      # The GUI tests need Tkinter, which the runner's system Python may omit.
+      UV_MANAGED_PYTHON: "true"
     steps:
       - uses: actions/checkout@v7.0.1
         with:
