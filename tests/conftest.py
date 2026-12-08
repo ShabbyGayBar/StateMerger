@@ -155,9 +155,11 @@ def spline_logs(caplog):
                 kind, category, details = record.args
                 if category in categories:
                     findings.append({"kind": kind, "category": category, **details})
-            elif record.msg in ("route: %s", "node_change: %s"):
-                if record.msg.split(":")[0] in categories:
-                    findings.append(record.args)
+            elif (
+                record.msg in ("route: %s", "node_change: %s")
+                and record.msg.split(":")[0] in categories
+            ):
+                findings.append(record.args)
         return findings
 
     return captured
